@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Send GPS Location</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    button { padding: 10px 20px; background: green; color: white; border: none; }
+  </style>
+</head>
+<body>
+  <h2>Van Rep GPS Logger</h2>
+  <p><strong>User ID:</strong> <input type="text" id="userId" value="rep001" /></p>
+  <button onclick="sendLocation()">Send My Location</button>
+
+  <script>
+    function sendLocation() {
+      const userId = document.getElementById('userId').value;
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition((position) => {
+          fetch('/api/save-location', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              userId,
+              latitude: position.coords.latitude,
+              longitude: position.coords.longitude,
+              timestamp: new Date().toISOString()
+            })
+          }).then(res => alert('Location sent successfully!'));
+        });
+      } else {
+        alert("Geolocation not supported.");
+      }
+    }
+  </script>
+</body>
+</html>

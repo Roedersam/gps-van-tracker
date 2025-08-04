@@ -1,0 +1,5 @@
+
+[
+  { "userId": "rep001", "password": "pass123" },
+  { "userId": "rep002", "password": "secret456" }
+]
